@@ -1207,7 +1207,11 @@ function renderStep1Dynamic(config) {
       h += '<textarea class="dyn-field" data-id="' + f.id + '" placeholder="' + (f.placeholder||'') + '"></textarea>';
     } else if (f.type === 'select' && f.options) {
       h += '<select class="dyn-field" data-id="' + f.id + '"><option value="">请选择...</option>';
-      f.options.forEach(function(o) { h += '<option value="' + o + '">' + o + '</option>'; });
+      f.options.forEach(function(o) {
+        var val = (typeof o === 'object' && o !== null) ? (o.value || o.label || o.name || JSON.stringify(o)) : String(o);
+        var lbl = (typeof o === 'object' && o !== null) ? (o.label || o.value || o.name || JSON.stringify(o)) : String(o);
+        h += '<option value="' + val + '">' + lbl + '</option>';
+      });
       h += '</select>';
     } else if (f.type === 'number') {
       h += '<input type="number" class="dyn-field" data-id="' + f.id + '" placeholder="' + (f.placeholder||'') + '">';
