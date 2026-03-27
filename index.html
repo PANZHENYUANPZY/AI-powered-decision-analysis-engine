@@ -598,8 +598,11 @@
 
       <div class="field">
         <label>模型</label>
-        <select id="modelSelect" onchange="saveConfig()"></select>
-        <input type="text" id="customModel" placeholder="模型名称，如 my-model-v1" style="display:none" onchange="saveConfig()">
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="modelSelect" onchange="onModelSelectChange()" style="flex:1"></select>
+          <input type="text" id="customModel" placeholder="模型名称，如 my-model-v1" style="display:none;flex:1" oninput="saveConfig()">
+        </div>
+        <p class="hint" id="modelCustomHint" style="display:none;margin-top:4px;font-size:12px;color:var(--text3)">选择"自定义模型名…"后可手动输入模型ID</p>
       </div>
 
       <div class="field" id="customEndpointField" style="display:none">
@@ -887,10 +890,10 @@
 // ═══ PROVIDERS ════════════════════════════
 // ═══════════════════════════════════════════
 var PROVIDERS = {
-  openai:    { name:'OpenAI',    models:['gpt-4o','gpt-4o-mini','gpt-4.1','gpt-4.1-mini','o3-mini'], def:'gpt-4o', ph:'sk-...' },
+  openai:    { name:'OpenAI',    models:['gpt-4.1','gpt-4.1-mini','gpt-4.1-nano','gpt-5.4','gpt-5.4-mini','gpt-5.4-nano','o3','o4-mini','gpt-4o','gpt-4o-mini'], def:'gpt-4.1', ph:'sk-...' },
   deepseek:  { name:'DeepSeek',  models:['deepseek-chat','deepseek-reasoner'], def:'deepseek-chat', ph:'sk-...' },
-  gemini:    { name:'Gemini',    models:['gemini-2.5-flash','gemini-2.5-pro','gemini-2.0-flash'], def:'gemini-2.5-flash', ph:'AIza...' },
-  anthropic: { name:'Claude',    models:['claude-sonnet-4-20250514','claude-haiku-4-5-20251001'], def:'claude-sonnet-4-20250514', ph:'sk-ant-...' },
+  gemini:    { name:'Gemini',    models:['gemini-2.5-flash','gemini-2.5-pro','gemini-2.5-flash-lite','gemini-3.1-pro-preview','gemini-3-flash-preview'], def:'gemini-2.5-flash', ph:'AIza...' },
+  anthropic: { name:'Claude',    models:['claude-sonnet-4-6','claude-opus-4-6','claude-haiku-4-5','claude-sonnet-4-20250514'], def:'claude-sonnet-4-6', ph:'sk-ant-...' },
   custom:    { name:'Custom',    models:[], def:'', ph:'your-api-key' }
 };
 var currentProvider = 'openai';
@@ -923,7 +926,6 @@ function selectProvider(p) {
   currentProvider = p;
   var pills = document.querySelectorAll('.pill');
   pills.forEach(function(el) { el.classList.remove('active'); });
-  // Find the matching pill
   var names = ['openai','deepseek','gemini','anthropic','custom'];
   pills.forEach(function(el, i) { if (names[i] === p) el.classList.add('active'); });
 
@@ -933,14 +935,16 @@ function selectProvider(p) {
   var sel = document.getElementById('modelSelect');
   var cust = document.getElementById('customModel');
   var epField = document.getElementById('customEndpointField');
+  var hint = document.getElementById('modelCustomHint');
 
   if (p === 'custom') {
     sel.style.display = 'none';
     cust.style.display = 'block';
+    cust.placeholder = '模型名称，如 my-model-v1';
     epField.style.display = 'block';
+    hint.style.display = 'none';
   } else {
     sel.style.display = 'block';
-    cust.style.display = 'none';
     epField.style.display = 'none';
     sel.innerHTML = '';
     info.models.forEach(function(m) {
@@ -949,6 +953,31 @@ function selectProvider(p) {
       if (m === info.def) o.selected = true;
       sel.appendChild(o);
     });
+    // Add "custom model name" option at the end
+    var customOpt = document.createElement('option');
+    customOpt.value = '__custom__';
+    customOpt.textContent = '自定义模型名…';
+    sel.appendChild(customOpt);
+    // Reset custom input
+    cust.style.display = 'none';
+    cust.placeholder = '输入 ' + info.name + ' 模型ID，如 ' + info.models[0] + '-latest';
+    hint.style.display = 'none';
+  }
+  saveConfig();
+}
+
+function onModelSelectChange() {
+  var sel = document.getElementById('modelSelect');
+  var cust = document.getElementById('customModel');
+  var hint = document.getElementById('modelCustomHint');
+  if (sel.value === '__custom__') {
+    cust.style.display = 'block';
+    hint.style.display = 'block';
+    cust.focus();
+  } else {
+    cust.style.display = 'none';
+    cust.value = '';
+    hint.style.display = 'none';
   }
   saveConfig();
 }
@@ -962,7 +991,9 @@ function toggleKeyVis() {
 
 function getModel() {
   if (currentProvider === 'custom') return document.getElementById('customModel').value.trim();
-  return document.getElementById('modelSelect').value;
+  var sel = document.getElementById('modelSelect').value;
+  if (sel === '__custom__') return document.getElementById('customModel').value.trim();
+  return sel;
 }
 
 function getApiKey() { return document.getElementById('apiKey').value.trim(); }
@@ -989,8 +1020,22 @@ function loadConfig() {
     if (c.provider) selectProvider(c.provider);
     if (c.api_key) document.getElementById('apiKey').value = c.api_key;
     if (c.model) {
-      if (currentProvider === 'custom') document.getElementById('customModel').value = c.model;
-      else document.getElementById('modelSelect').value = c.model;
+      if (currentProvider === 'custom') {
+        document.getElementById('customModel').value = c.model;
+      } else {
+        var sel = document.getElementById('modelSelect');
+        // Check if saved model is in the dropdown list
+        var found = Array.from(sel.options).some(function(o) { return o.value === c.model; });
+        if (found) {
+          sel.value = c.model;
+        } else {
+          // Saved model not in list — switch to custom input
+          sel.value = '__custom__';
+          document.getElementById('customModel').value = c.model;
+          document.getElementById('customModel').style.display = 'block';
+          document.getElementById('modelCustomHint').style.display = 'block';
+        }
+      }
     }
     if (c.endpoint) document.getElementById('customEndpoint').value = c.endpoint;
   } catch(e) {}
