@@ -1,0 +1,102 @@
+# ============================================================
+# Master Offer Decision Framework — My Preferences
+# ============================================================
+#
+# Instructions:
+# 1. Copy this file to input/my_preferences.yaml
+# 2. Answer the questions below honestly
+# 3. Most fields accept free text — the AI will interpret them
+# 4. You can skip optional sections
+#
+# Tip: If you're using Claude Code, just say "help me fill my preferences"
+# and the AI will ask you these questions conversationally.
+# ============================================================
+
+# --- SECTION 1: Budget [REQUIRED] ---
+
+budget:
+  max_total_rmb: 0                      # [REQUIRED] Absolute max you can spend (tuition + living), in RMB
+  comfortable_rmb: 0                    # [REQUIRED] What you'd prefer to spend, in RMB
+  debt_ok: false                        # [REQUIRED] Willing to take loans?
+  cost_matters: true                    # [REQUIRED] Should cost be a factor in the decision?
+                                        #   Set false if family fully covers everything and cost is irrelevant
+
+# --- SECTION 2: Career Goals [REQUIRED] ---
+
+career_goal:
+  # Describe what you want to do after graduation. Be specific or vague — the AI adapts.
+  # Examples:
+  #   "I want to work in quantitative trading at a hedge fund"
+  #   "I'm interested in data science or product management at tech companies"
+  #   "I want to do economic policy research, maybe at a think tank or government"
+  #   "I'm not sure yet, but something in finance or tech"
+  description: ""                       # [REQUIRED] Free text
+
+  # Where do you want to work?
+  target_region: "flexible"             # [REQUIRED] Options:
+                                        #   "stay_abroad" — want to stay in the country you study in
+                                        #   "return_home" — plan to return to home country after graduation
+                                        #   "flexible" — open to both
+                                        #   Or write a specific note: "Prefer US, but SG is OK too"
+
+# --- SECTION 3: Your Concerns [REQUIRED] ---
+
+# What worries you about this decision? List your biggest concerns.
+# The AI will generate analytical scenarios based on what you write here.
+# Examples:
+#   - "I'm worried about getting a work visa in the US"
+#   - "I'm not sure if Chinese employers will recognize this school"
+#   - "The job market in finance feels uncertain"
+#   - "I'm worried about spending too much money and not getting a good return"
+#   - "I don't know if I can handle the networking culture at this school"
+
+concerns:                               # [REQUIRED] List at least 2
+  - ""
+  - ""
+  # - ""  (add more if needed)
+
+# --- SECTION 4: What Matters Most [REQUIRED] ---
+
+# In your own words, what's most important when choosing a program?
+# Examples:
+#   "Career outcomes and visa strength matter most. Cost is secondary."
+#   "I want the best brand name for returning to China."
+#   "I want a good balance of cost, career, and quality of life."
+#   "I care most about curriculum quality and research opportunities."
+
+priorities_description: ""              # [REQUIRED] Free text
+
+# --- SECTION 5: Background [OPTIONAL] ---
+
+background:
+  undergrad_major: ""                   # e.g. "Economics", "Computer Science"
+  gpa: null                             # On 4.0 scale, or leave null
+  work_experience_years: 0
+  nationality: ""                       # e.g. "CN", "IN", "KR"
+  special_notes: ""                     # Anything else relevant
+
+# --- SECTION 6: Advanced [OPTIONAL] ---
+# For power users. Leave blank to use AI-determined defaults.
+
+advanced:
+  # Override model parameters (leave null for defaults):
+  horizon_years: null                   # Career simulation horizon (default: 10)
+  n_sims: null                          # Monte Carlo runs per scenario (default: 5000)
+  same_tier_threshold: null             # Gap below which offers are "same tier" (default: 0.10)
+
+  # Override worldview (leave null for AI to infer from your concerns):
+  worldview: null                       # "cautious" / "balanced" / "optimistic" / null
+
+  # Custom scenario weights (only if you want manual control):
+  # scenario_weights:
+  #   scenario_name_1: 0.50
+  #   scenario_name_2: 0.35
+  #   scenario_name_3: 0.15
+
+  # Custom audit weights (only if you want manual control):
+  # audit_weights:
+  #   affordability: 0.20
+  #   work_authorization: 0.25
+  #   curriculum_fit: 0.25
+  #   time_to_market: 0.10
+  #   data_confidence: 0.20

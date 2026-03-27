@@ -1,0 +1,61 @@
+# Example: Fictional applicant with 3 offers
+# This is NOT real data — it's a demonstration of how to fill the template.
+
+offers:
+
+  - id: "MIT_MFin"
+    name: "MIT - Master of Finance"
+    country: "US"
+    city: "Cambridge"
+    currency: "USD"
+    tuition_total_local: 85000
+    scholarship_pct: 0.0
+    scholarship_amount_local: 0
+    living_monthly_local: 3200
+    duration_years: 1.5
+    status: "offered"
+    confidence: "high"
+    deadline: "2026-04-15"
+    stem_designated: true
+    graduation_year: 2027
+    post_grad_visa_months: 36
+    brand_tier: "top_10"
+    notes: "Strong quant curriculum, Bloomberg terminal access"
+
+  - id: "LSE_MSc_Finance"
+    name: "LSE - MSc Finance"
+    country: "UK"
+    city: "London"
+    currency: "GBP"
+    tuition_total_local: 42000
+    scholarship_pct: 0.0
+    scholarship_amount_local: 0
+    living_monthly_local: 2800
+    duration_years: 1.0
+    status: "offered"
+    confidence: "high"
+    deadline: "2026-04-01"
+    stem_designated: null
+    graduation_year: 2027
+    post_grad_visa_months: 24
+    brand_tier: "top_10"
+    notes: "1 year program, strong City of London connections"
+
+  - id: "NUS_MSBA"
+    name: "NUS - Master of Science in Business Analytics"
+    country: "SG"
+    city: "Singapore"
+    currency: "SGD"
+    tuition_total_local: 58000
+    scholarship_pct: 0.0
+    scholarship_amount_local: 0
+    living_monthly_local: 3000
+    duration_years: 1.0
+    status: "offered"
+    confidence: "medium"
+    deadline: "2026-03-30"
+    stem_designated: null
+    graduation_year: 2027
+    post_grad_visa_months: 0
+    brand_tier: "top_20"
+    notes: "No automatic post-study work visa; need employer EP sponsorship"

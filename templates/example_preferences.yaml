@@ -1,0 +1,36 @@
+# Example: Fictional applicant preferences
+# This is NOT real data — it's a demonstration.
+
+budget:
+  max_total_rmb: 1500000
+  preferred_total_rmb: 1000000
+  debt_ok: false
+  ignore_costs: false
+
+career_goal:
+  description: "I want to work in quantitative finance or data science. Interested in hedge funds, asset management, or tech companies doing ML."
+  target_region: "flexible"
+  target_region_notes: "Prefer US or SG, open to returning to China if needed"
+
+personality:
+  networking_drive: 4
+  technical_orientation: 8
+  collaboration_comfort: 5
+  career_hustle: 6
+  resource_extraction: 7
+  china_return_weight: 6
+
+worldview: "balanced"
+
+priorities: "career_focused"
+
+background:
+  undergrad_major: "Mathematics"
+  gpa: 3.6
+  work_experience_years: 0
+  nationality: "CN"
+  language_scores:
+    toefl: 105
+    ielts: null
+    gre_quant: 170
+  special_notes: "Strong programming skills in Python, some Kaggle competition experience"

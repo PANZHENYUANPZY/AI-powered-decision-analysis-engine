@@ -1,0 +1,44 @@
+# ============================================================
+# Master Offer Decision Framework — My Offers
+# ============================================================
+#
+# Instructions:
+# 1. Copy this file to input/my_offers.yaml
+# 2. Add one block per offer you received (minimum 2)
+# 3. Fill what you know — AI agents will research and fill the rest
+# 4. Fields marked [REQUIRED] must be filled; everything else is optional
+#
+# Tip: If you're using Claude Code, just say "help me fill my offers"
+# and the AI will walk you through it interactively.
+# ============================================================
+
+offers:
+
+  - id: ""                              # [REQUIRED] Unique ID, e.g. "MIT_MFin" or "NTU_MSBA"
+    name: ""                            # [REQUIRED] "University — Program Name"
+    country: ""                         # [REQUIRED] US / UK / SG / CN / CA / AU / HK / JP / DE / NL / FR / etc.
+    city: ""                            # [optional]
+    currency: ""                        # [REQUIRED] USD / GBP / SGD / RMB / EUR / CAD / AUD / HKD / JPY
+    tuition_total_local: 0              # [REQUIRED] TOTAL tuition (not per year) in local currency
+    living_monthly_local: 0             # [REQUIRED] Estimated monthly living cost in local currency
+    duration_years: 0                   # [REQUIRED] Program length (e.g. 1.0, 1.5, 2.0)
+    status: "offered"                   # [REQUIRED] offered / waitlisted / conditional
+    confidence: "medium"                # [REQUIRED] How sure are you about these numbers? high / medium / low
+
+    # --- Everything below is optional. AI will try to fill gaps. ---
+
+    scholarship_pct: 0.0                # Scholarship as fraction (0.25 = 25% off tuition)
+    scholarship_amount_local: 0         # OR scholarship as fixed amount in local currency
+    deadline: ""                        # Reply deadline (YYYY-MM-DD)
+    graduation_year: null               # Expected graduation year
+    notes: ""                           # Anything special about this offer
+
+    # Conditional branch: Does this offer have a possible upgrade/change?
+    # Examples: internal track transfer, funding decision pending, dual degree option
+    # Remove this section entirely if not applicable.
+    conditional_branch:
+      description: ""                   # What might change?
+      probability: 0.0                  # Your estimate (0.0 to 1.0)
+      impact: ""                        # How would it change things? (free text)
+
+  # --- Add more offers below by copying the block above ---
