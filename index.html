@@ -211,6 +211,10 @@
   .report-area li { margin:4px 0; }
   .report-area p { margin: 8px 0; }
   .report-area:empty { display:none; }
+  .rpt-table { border-collapse:collapse; width:100%; margin:8px 0; font-size:14px; }
+  .rpt-table th { padding:8px 12px; border:1px solid var(--border); background:var(--accent-light); color:var(--accent); font-weight:600; text-align:left; }
+  .rpt-table td { padding:6px 12px; border:1px solid var(--border); }
+  .rpt-table tr:nth-child(even) td { background:rgba(0,0,0,0.02); }
 
   /* ── Pipeline Dashboard ── */
   .pipeline-dashboard {
@@ -1547,14 +1551,14 @@ async function runPipeline() {
     // ── Step 1: FRAMEWORK ──
     if (pipelineState.framework) {
       fw = pipelineState.framework;
-      logDivider('Step 1 \u2014 Framework (cached)');
+      logDivider('第1步 \u2014 框架（已缓存）');
       setStageStatus('framework', 'done');
-      logActivity('FRAMEWORK', 'done', 'Cached \u2014 ' + (fw.evaluation_dimensions||[]).length + ' dimensions, ' + (fw.scenarios||[]).length + ' scenarios');
+      logActivity('FRAMEWORK', 'done', '已缓存 \u2014 ' + (fw.evaluation_dimensions||[]).length + ' 个维度，' + (fw.scenarios||[]).length + ' 个情景');
       renderFrameworkCard(fw);
     } else {
-      logDivider('Step 1 \u2014 Framework Generation');
+      logDivider('第1步 \u2014 生成框架');
       setStageStatus('framework', 'running');
-      logActivity('FRAMEWORK', 'running', 'Generating evaluation dimensions, scenarios, outcome tracks, personality adjustments...');
+      logActivity('FRAMEWORK', 'running', '正在生成评估维度、情景假设、赛道和个性调整...');
       showPipelineWaitHint('请在屏幕旁等候，大约耗时120秒...');
       t0 = Date.now();
       var fwPrompt = buildFrameworkPrompt(allData);
@@ -1564,10 +1568,10 @@ async function runPipeline() {
       pipelineState.framework = fw;
       setStageStatus('framework', 'done', Date.now() - t0);
       logActivity('FRAMEWORK', 'done',
-        (fw.evaluation_dimensions||[]).length + ' dimensions \u00b7 ' +
-        (fw.scenarios||[]).length + ' scenarios \u00b7 ' +
-        (fw.outcome_tracks||[]).length + ' tracks \u00b7 ' +
-        (fw.forward_modules||[]).length + ' forward modules', fw);
+        (fw.evaluation_dimensions||[]).length + ' 个维度 \u00b7 ' +
+        (fw.scenarios||[]).length + ' 个情景 \u00b7 ' +
+        (fw.outcome_tracks||[]).length + ' 个赛道 \u00b7 ' +
+        (fw.forward_modules||[]).length + ' 个前瞻模块', fw);
       renderFrameworkCard(fw);
 
       logActivity('PIPELINE', 'info', '等待用户审核并确认框架...');
@@ -1585,16 +1589,16 @@ async function runPipeline() {
     if (pipelineState.oracle && pipelineState.echo) {
       orc = pipelineState.oracle;
       ech = pipelineState.echo;
-      logDivider('Step 2+3 \u2014 Research (cached)');
+      logDivider('第2+3步 \u2014 调研（已缓存）');
       setStageStatus('research', 'done');
-      logActivity('ORACLE', 'done', 'Cached \u2014 ' + (orc.options||[]).length + ' options verified');
-      logActivity('ECHO', 'done', 'Cached \u2014 ' + (ech.options||[]).length + ' options analyzed');
+      logActivity('ORACLE', 'done', '已缓存 \u2014 ' + (orc.options||[]).length + ' 个方案已核实');
+      logActivity('ECHO', 'done', '已缓存 \u2014 ' + (ech.options||[]).length + ' 个方案已分析');
       renderResearchCards(orc, ech);
     } else {
-      logDivider('Step 2+3 \u2014 Research (parallel)');
+      logDivider('第2+3步 \u2014 双线调研（并行）');
       setStageStatus('research', 'running');
-      logActivity('ORACLE', 'running', 'Verifying official data for ' + allData.options.length + ' options across ' + (fw.evaluation_dimensions||[]).length + ' dimensions...');
-      logActivity('ECHO', 'running', 'Analyzing community sentiment, forums, reviews, social media...');
+      logActivity('ORACLE', 'running', '正在核实 ' + allData.options.length + ' 个方案的官方数据，覆盖 ' + (fw.evaluation_dimensions||[]).length + ' 个维度...');
+      logActivity('ECHO', 'running', '正在分析社区口碑、论坛、评价、社交媒体...');
       t0 = Date.now();
       var oraclePrompt = buildOraclePrompt(allData, fw);
       var echoPrompt = buildEchoPrompt(allData, fw);
@@ -1608,11 +1612,11 @@ async function runPipeline() {
       pipelineState.echo = ech;
       var avgConf = (orc.options||[]).reduce(function(s,o){return s+(o.data_confidence||0);},0) / Math.max((orc.options||[]).length,1);
       logActivity('ORACLE', 'done',
-        (orc.options||[]).length + ' options verified \u00b7 avg confidence ' + avgConf.toFixed(2) +
-        (orc.cross_option_notes ? ' \u00b7 ' + orc.cross_option_notes.length + ' cross-notes' : ''), orc);
+        (orc.options||[]).length + ' 个方案已核实 \u00b7 平均置信度 ' + avgConf.toFixed(2) +
+        (orc.cross_option_notes ? ' \u00b7 ' + orc.cross_option_notes.length + ' 条交叉备注' : ''), orc);
       logActivity('ECHO', 'done',
-        (ech.options||[]).length + ' options analyzed \u00b7 ' +
-        (ech.options||[]).map(function(o){return o.name+': '+o.overall_sentiment;}).join(', '), ech);
+        (ech.options||[]).length + ' 个方案已分析 \u00b7 ' +
+        (ech.options||[]).map(function(o){return o.name+'：'+o.overall_sentiment;}).join('，'), ech);
       setStageStatus('research', 'done', Date.now() - t0);
       renderResearchCards(orc, ech);
     }
@@ -1620,14 +1624,14 @@ async function runPipeline() {
     // ── Step 4: MODEL ──
     if (pipelineState.model) {
       mod = pipelineState.model;
-      logDivider('Step 4 \u2014 Model (cached)');
+      logDivider('第4步 \u2014 量化分析（已缓存）');
       setStageStatus('model', 'done');
-      logActivity('MODEL', 'done', 'Cached \u2014 conclusion: ' + ((mod.gap_analysis||{}).conclusion_type||'?'));
+      logActivity('MODEL', 'done', '已缓存 \u2014 结论：' + ((mod.gap_analysis||{}).conclusion_type||'?'));
       renderModelCard(mod);
     } else {
-      logDivider('Step 4 \u2014 Quantitative Model');
+      logDivider('第4步 \u2014 量化建模');
       setStageStatus('model', 'running');
-      logActivity('MODEL', 'running', 'Running audit layer + scenario analysis + utility function + gap analysis + sensitivity...');
+      logActivity('MODEL', 'running', '正在运行审计层 + 情景分析 + 效用函数 + 差距分析 + 敏感性分析...');
       t0 = Date.now();
       var modelPrompt = buildModelPrompt(allData, fw, orc, ech);
       var modRaw = await callAI(modelPrompt.messages, modelPrompt.max_tokens);
@@ -1635,9 +1639,9 @@ async function runPipeline() {
       pipelineState.model = mod;
       var gapInfo = mod.gap_analysis || {};
       logActivity('MODEL', 'done',
-        'Conclusion: ' + (gapInfo.conclusion_type||'?') + ' \u00b7 #1: ' + (gapInfo.top1||'?') +
-        ' \u00b7 Audit gap: ' + ((gapInfo.audit_gap_pct||0).toFixed(1)) + '% \u00b7 Model gap: ' + ((gapInfo.model_gap_pct||0).toFixed(1)) + '%' +
-        ' \u00b7 Stability: ' + ((mod.ranking_stability||{}).overall||'?'), mod);
+        '结论：' + (gapInfo.conclusion_type||'?') + ' \u00b7 第1名：' + (gapInfo.top1||'?') +
+        ' \u00b7 审计差距：' + ((gapInfo.audit_gap_pct||0).toFixed(1)) + '% \u00b7 模型差距：' + ((gapInfo.model_gap_pct||0).toFixed(1)) + '%' +
+        ' \u00b7 稳定性：' + ((mod.ranking_stability||{}).overall||'?'), mod);
       setStageStatus('model', 'done', Date.now() - t0);
       renderModelCard(mod);
     }
@@ -1646,16 +1650,16 @@ async function runPipeline() {
     if (pipelineState.devil && pipelineState.sage) {
       dev = pipelineState.devil;
       sag = pipelineState.sage;
-      logDivider('Step 5+6 \u2014 Challenge & Forecast (cached)');
+      logDivider('第5+6步 \u2014 质疑与预测（已缓存）');
       setStageStatus('challenge', 'done');
-      logActivity('DEVIL', 'done', 'Cached \u2014 ' + (dev.challenges||[]).length + ' challenges');
-      logActivity('SAGE', 'done', 'Cached \u2014 ' + (sag.modules||[]).length + ' modules scored');
+      logActivity('DEVIL', 'done', '已缓存 \u2014 ' + (dev.challenges||[]).length + ' 个质疑');
+      logActivity('SAGE', 'done', '已缓存 \u2014 ' + (sag.modules||[]).length + ' 个模块已评分');
       renderChallengeCards(dev, sag);
     } else {
-      logDivider('Step 5+6 \u2014 Challenge & Forecast (parallel)');
+      logDivider('第5+6步 \u2014 质疑与预测（并行）');
       setStageStatus('challenge', 'running');
-      logActivity('DEVIL', 'running', 'Challenging #1 ranked option, defending last-ranked, checking biases...');
-      logActivity('SAGE', 'running', 'Scoring ' + (fw.forward_modules||[]).length + ' forward-looking modules...');
+      logActivity('DEVIL', 'running', '正在质疑第1名方案、为末位辩护、检查偏差...');
+      logActivity('SAGE', 'running', '正在评估 ' + (fw.forward_modules||[]).length + ' 个前瞻模块...');
       t0 = Date.now();
       var devilPrompt = buildDevilPrompt(allData, fw, orc, ech, mod);
       var sagePrompt = buildSagePrompt(allData, fw);
@@ -1669,12 +1673,12 @@ async function runPipeline() {
       pipelineState.sage = sag;
       var critCount = (dev.challenges||[]).filter(function(c){return c.severity==='critical';}).length;
       logActivity('DEVIL', 'done',
-        (dev.challenges||[]).length + ' challenges raised (' + critCount + ' critical)' +
-        (dev.single_biggest_assumption ? ' \u00b7 Key assumption: ' + dev.single_biggest_assumption.substring(0,60) : ''), dev);
+        (dev.challenges||[]).length + ' 个质疑（' + critCount + ' 个严重）' +
+        (dev.single_biggest_assumption ? ' \u00b7 关键假设：' + dev.single_biggest_assumption.substring(0,60) : ''), dev);
       var avgScore = (sag.modules||[]).reduce(function(s,m){return s+(m.score||50);},0) / Math.max((sag.modules||[]).length,1);
       logActivity('SAGE', 'done',
-        (sag.modules||[]).length + ' modules scored \u00b7 avg score ' + avgScore.toFixed(0) + '/100' +
-        (sag.biggest_uncertainty ? ' \u00b7 Key uncertainty: ' + sag.biggest_uncertainty.substring(0,50) : ''), sag);
+        (sag.modules||[]).length + ' 个模块已评分 \u00b7 平均分 ' + avgScore.toFixed(0) + '/100' +
+        (sag.biggest_uncertainty ? ' \u00b7 关键不确定性：' + sag.biggest_uncertainty.substring(0,50) : ''), sag);
       setStageStatus('challenge', 'done', Date.now() - t0);
       renderChallengeCards(dev, sag);
     }
@@ -1683,33 +1687,33 @@ async function runPipeline() {
     if (pipelineState.nexus && pipelineState.mirror) {
       nex = pipelineState.nexus;
       mir = pipelineState.mirror;
-      logDivider('Step 7+8 \u2014 Synthesis (cached)');
+      logDivider('第7+8步 \u2014 综合（已缓存）');
       setStageStatus('synthesis', 'done');
-      logActivity('NEXUS', 'done', 'Cached \u2014 ' + (nex.conclusion_type||'?'));
-      logActivity('MIRROR', 'done', 'Cached');
+      logActivity('NEXUS', 'done', '已缓存 \u2014 ' + (nex.conclusion_type||'?'));
+      logActivity('MIRROR', 'done', '已缓存');
       renderSynthesisCards(nex, mir);
     } else {
-      logDivider('Step 7+8 \u2014 Synthesis');
+      logDivider('第7+8步 \u2014 综合决策');
       setStageStatus('synthesis', 'running');
-      logActivity('NEXUS', 'running', 'Integrating all 6 prior outputs \u2014 building final recommendation and report...');
+      logActivity('NEXUS', 'running', '正在整合前6步输出 \u2014 生成最终建议和报告...');
       t0 = Date.now();
       var nexusPrompt = buildNexusPrompt(allData, fw, orc, ech, mod, dev, sag);
       var nexRaw = await callAI(nexusPrompt.messages, nexusPrompt.max_tokens);
       nex = parseAIJson(nexRaw) || {};
       pipelineState.nexus = nex;
       logActivity('NEXUS', 'done',
-        (nex.conclusion_type||'?') + ' \u00b7 ' + (nex.confidence||'?') + ' confidence \u00b7 ' +
-        (nex.action_items||[]).length + ' action items \u00b7 report: ' + ((nex.report_markdown||'').length) + ' chars', nex);
+        (nex.conclusion_type||'?') + ' \u00b7 置信度：' + (nex.confidence||'?') + ' \u00b7 ' +
+        (nex.action_items||[]).length + ' 个行动项 \u00b7 报告：' + ((nex.report_markdown||'').length) + ' 字符', nex);
 
-      logActivity('MIRROR', 'running', 'Reviewing entire pipeline quality \u2014 checking for blind spots...');
+      logActivity('MIRROR', 'running', '正在复盘全流程质量 \u2014 检查盲点...');
       var mirrorPrompt = buildMirrorPrompt(allData, pipelineState);
       var mirRaw = await callAI(mirrorPrompt.messages, mirrorPrompt.max_tokens);
       mir = parseAIJson(mirRaw) || {};
       pipelineState.mirror = mir;
       logActivity('MIRROR', 'done',
-        'Overall confidence: ' + ((mir.overall_confidence||{}).level||'?') +
-        ' \u00b7 Info completeness: ' + ((mir.information_completeness||{}).score||'?') + '/10' +
-        ' \u00b7 Blind spot: ' + (mir.biggest_blind_spot||'none').substring(0,60), mir);
+        '总体置信度：' + ((mir.overall_confidence||{}).level||'?') +
+        ' \u00b7 信息完整度：' + ((mir.information_completeness||{}).score||'?') + '/10' +
+        ' \u00b7 盲点：' + (mir.biggest_blind_spot||'无').substring(0,60), mir);
       setStageStatus('synthesis', 'done', Date.now() - t0);
       renderSynthesisCards(nex, mir);
     }
@@ -1717,20 +1721,20 @@ async function runPipeline() {
     // ── Final Report ──
     var reportMd = nex.report_markdown || '';
     if (mir.biggest_blind_spot) {
-      reportMd += '\n\n## Process Review\n\n';
-      reportMd += '**Information completeness**: ' + ((mir.information_completeness || {}).score || '?') + '/10 \u2014 ' + ((mir.information_completeness || {}).assessment || '') + '\n\n';
-      reportMd += '**Framework quality**: ' + ((mir.framework_quality || {}).score || '?') + '/10 \u2014 ' + ((mir.framework_quality || {}).assessment || '') + '\n\n';
-      reportMd += '**Biggest blind spot**: ' + mir.biggest_blind_spot + '\n\n';
-      reportMd += '**Weakest link**: ' + (mir.weakest_link || '') + '\n\n';
-      reportMd += '**Overall confidence**: ' + ((mir.overall_confidence || {}).level || '?') + ' \u2014 ' + ((mir.overall_confidence || {}).justification || '') + '\n\n';
+      reportMd += '\n\n## 流程复盘\n\n';
+      reportMd += '**信息完整度**：' + ((mir.information_completeness || {}).score || '?') + '/10 \u2014 ' + ((mir.information_completeness || {}).assessment || '') + '\n\n';
+      reportMd += '**框架质量**：' + ((mir.framework_quality || {}).score || '?') + '/10 \u2014 ' + ((mir.framework_quality || {}).assessment || '') + '\n\n';
+      reportMd += '**最大盲点**：' + mir.biggest_blind_spot + '\n\n';
+      reportMd += '**最薄弱环节**：' + (mir.weakest_link || '') + '\n\n';
+      reportMd += '**总体置信度**：' + ((mir.overall_confidence || {}).level || '?') + ' \u2014 ' + ((mir.overall_confidence || {}).justification || '') + '\n\n';
       if (mir.user_should_verify && mir.user_should_verify.length) {
-        reportMd += '**Verify before deciding**:\n';
+        reportMd += '**决策前请核实**：\n';
         mir.user_should_verify.forEach(function(v) { reportMd += '- ' + v + '\n'; });
       }
     }
     document.getElementById('reportArea').innerHTML = renderMarkdown(reportMd);
 
-    logDivider('Pipeline Complete');
+    logDivider('流水线完成');
     removePipelineHint();
     finishActivity(8);
     btn.textContent = '重新运行流水线';
@@ -1744,7 +1748,7 @@ async function runPipeline() {
     if (currentStage) setStageStatus(currentStage, 'error');
     removePipelineHint();
     logActivity(currentStage ? currentStage.toUpperCase() : 'PIPELINE', 'error', e.message);
-    addPipelineCard('error', 'Error', 'pipeline-error', '<div class="pipeline-error">' + escHtml(e.message) + '</div>');
+    addPipelineCard('error', '错误', 'pipeline-error', '<div class="pipeline-error">' + escHtml(e.message) + '</div>');
     document.getElementById('activityToggle').classList.remove('pulse');
     btn.textContent = '重试流水线';
     btn.disabled = false;
@@ -1829,7 +1833,7 @@ function renderFrameworkCard(fw) {
     '<div style="margin:12px 0"><strong>发展路径：</strong><ul style="margin:6px 0 0 20px">' + tracks + '</ul></div>' +
     '<div style="margin:12px 0"><strong>前瞻模块：</strong><ul style="margin:6px 0 0 20px">' + fwd + '</ul></div>';
 
-  addPipelineCard('framework', 'Framework', 'framework', html, true);
+  addPipelineCard('framework', 'FRAMEWORK \u2014 分析框架', 'framework', html, true);
 }
 
 function renderFrameworkReview(fw) {
@@ -1971,7 +1975,7 @@ function renderResearchCards(oracle, echo) {
   var oHtml = '';
   (oracle.options || []).forEach(function(o) {
     oHtml += '<div style="margin-bottom:14px;padding:12px;background:var(--surface2);border-radius:10px">';
-    oHtml += '<div style="font-weight:700;margin-bottom:6px">' + escHtml(o.name) + ' <span style="font-size:12px;color:var(--text3)">confidence: ' + (o.data_confidence || '?') + '</span></div>';
+    oHtml += '<div style="font-weight:700;margin-bottom:6px">' + escHtml(o.name) + ' <span style="font-size:12px;color:var(--text3)">置信度：' + (o.data_confidence || '?') + '</span></div>';
     if (o.key_strengths && o.key_strengths.length) {
       oHtml += '<div style="color:var(--green);font-size:13px">\u2713 ' + o.key_strengths.map(escHtml).join(' \u00b7 ') + '</div>';
     }
@@ -2081,8 +2085,8 @@ function renderModelCard(model) {
     html += '<div style="margin-top:14px;padding:12px;background:var(--surface2);border-radius:10px">' +
       '<strong>差距分析：</strong> <span style="color:' + gapColor + ';font-weight:700">' + escHtml(gap.conclusion_type || '') + '</span><br>' +
       '<span style="font-size:13px;color:var(--text2)">' +
-      '#1: ' + escHtml(gap.top1 || '') + ' vs #2: ' + escHtml(gap.top2 || '') +
-      ' \u2014 Audit gap: ' + (gap.audit_gap_pct || 0).toFixed(1) + '% \u00b7 Model gap: ' + (gap.model_gap_pct || 0).toFixed(1) + '% \u00b7 Threshold: ' + (gap.same_tier_threshold || 10) + '%</span>' +
+      '第1名：' + escHtml(gap.top1 || '') + ' vs 第2名：' + escHtml(gap.top2 || '') +
+      ' \u2014 审计差距：' + (gap.audit_gap_pct || 0).toFixed(1) + '% \u00b7 模型差距：' + (gap.model_gap_pct || 0).toFixed(1) + '% \u00b7 阈值：' + (gap.same_tier_threshold || 10) + '%</span>' +
       '</div>';
   }
 
@@ -2091,7 +2095,7 @@ function renderModelCard(model) {
   if (stab) {
     html += '<div style="font-size:13px;color:var(--text2);margin-top:8px">排名稳定性：<strong>' + escHtml(stab.overall || '') + '</strong>';
     if (stab.scenarios_where_rank1_changes && stab.scenarios_where_rank1_changes.length) {
-      html += ' (#1 changes in: ' + stab.scenarios_where_rank1_changes.map(escHtml).join(', ') + ')';
+      html += '（第1名会在以下情景翻转：' + stab.scenarios_where_rank1_changes.map(escHtml).join('、') + '）';
     }
     html += '</div>';
   }
@@ -2128,7 +2132,7 @@ function renderChallengeCards(devil, sage) {
     sHtml += '<span style="font-weight:700;font-size:14px">' + escHtml(m.name || '') + '</span>';
     sHtml += '<span style="font-size:18px;font-weight:800;color:' + scoreColor + '">' + (m.score || '?') + '</span>';
     sHtml += '</div>';
-    sHtml += '<div style="font-size:12px;color:var(--text3);margin-bottom:4px">' + escHtml(m.direction || '') + ' \u00b7 ' + escHtml(m.confidence || '') + ' confidence \u00b7 ' + escHtml(m.time_horizon || '') + '</div>';
+    sHtml += '<div style="font-size:12px;color:var(--text3);margin-bottom:4px">' + escHtml(m.direction || '') + ' \u00b7 置信度：' + escHtml(m.confidence || '') + ' \u00b7 ' + escHtml(m.time_horizon || '') + '</div>';
     sHtml += '<div style="font-size:13px">' + escHtml(m.rationale || '') + '</div>';
     if (m.per_option_impact) {
       sHtml += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">';
@@ -2154,7 +2158,7 @@ function renderSynthesisCards(nexus, mirror) {
     var typeColor = nexus.conclusion_type === 'strong_recommend' ? 'var(--green)' :
                     nexus.conclusion_type === 'same_tier' ? 'var(--amber)' : 'var(--red)';
     nHtml += '<div style="padding:16px;background:var(--surface2);border-radius:10px;margin-bottom:12px">';
-    nHtml += '<div style="font-size:13px;font-weight:700;color:' + typeColor + ';text-transform:uppercase;margin-bottom:4px">' + escHtml(nexus.conclusion_type || '') + ' \u2014 ' + escHtml(nexus.confidence || '') + ' confidence</div>';
+    nHtml += '<div style="font-size:13px;font-weight:700;color:' + typeColor + ';text-transform:uppercase;margin-bottom:4px">' + escHtml(nexus.conclusion_type || '') + ' \u2014 置信度：' + escHtml(nexus.confidence || '') + '</div>';
     nHtml += '<div style="font-size:16px;font-weight:600">' + escHtml(nexus.headline) + '</div>';
     nHtml += '</div>';
   }
@@ -2187,7 +2191,7 @@ function renderSynthesisCards(nexus, mirror) {
   var mHtml = '';
   if (mirror.overall_confidence) {
     var confColor = mirror.overall_confidence.level === 'high' ? 'var(--green)' : mirror.overall_confidence.level === 'low' ? 'var(--red)' : 'var(--amber)';
-    mHtml += '<div style="font-size:14px;margin-bottom:10px">Overall confidence: <strong style="color:' + confColor + '">' + escHtml(mirror.overall_confidence.level || '') + '</strong> \u2014 ' + escHtml(mirror.overall_confidence.justification || '') + '</div>';
+    mHtml += '<div style="font-size:14px;margin-bottom:10px">总体置信度：<strong style="color:' + confColor + '">' + escHtml(mirror.overall_confidence.level || '') + '</strong> \u2014 ' + escHtml(mirror.overall_confidence.justification || '') + '</div>';
   }
   if (mirror.information_completeness) mHtml += '<div style="font-size:13px;margin-bottom:4px">信息完整度：<strong>' + (mirror.information_completeness.score || '?') + '/10</strong> \u2014 ' + escHtml(mirror.information_completeness.assessment || '') + '</div>';
   if (mirror.framework_quality) mHtml += '<div style="font-size:13px;margin-bottom:4px">框架质量：<strong>' + (mirror.framework_quality.score || '?') + '/10</strong> \u2014 ' + escHtml(mirror.framework_quality.assessment || '') + '</div>';
@@ -2204,23 +2208,63 @@ function renderSynthesisCards(nexus, mirror) {
 
 function renderMarkdown(md) {
   if (!md) return '';
-  return md
+  // Pre-process: convert markdown tables to HTML tables properly
+  var lines = md.split('\n');
+  var out = [];
+  var inTable = false;
+  var headerDone = false;
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+    var isTableRow = /^\|(.+)\|$/.test(line.trim());
+    var isSeparator = /^\|[\s\-:| ]+\|$/.test(line.trim());
+    if (isTableRow) {
+      if (!inTable) {
+        inTable = true;
+        headerDone = false;
+        out.push('<<TABLE_START>>');
+      }
+      if (isSeparator) {
+        headerDone = true;
+        continue; // skip separator row
+      }
+      var cells = line.split('|').filter(function(c) { return c.trim() !== ''; });
+      var tag = !headerDone ? 'th' : 'td';
+      out.push('<tr>' + cells.map(function(c) { return '<' + tag + '>' + c.trim() + '</' + tag + '>'; }).join('') + '</tr>');
+      if (!headerDone) headerDone = true;
+    } else {
+      if (inTable) {
+        out.push('<<TABLE_END>>');
+        inTable = false;
+      }
+      out.push(line);
+    }
+  }
+  if (inTable) out.push('<<TABLE_END>>');
+
+  var result = out.join('\n')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    // Restore table HTML (was escaped above)
+    .replace(/&lt;&lt;TABLE_START&gt;&gt;/g, '<table class="rpt-table">')
+    .replace(/&lt;&lt;TABLE_END&gt;&gt;/g, '</table>')
+    .replace(/&lt;tr&gt;/g, '<tr>').replace(/&lt;\/tr&gt;/g, '</tr>')
+    .replace(/&lt;th&gt;/g, '<th>').replace(/&lt;\/th&gt;/g, '</th>')
+    .replace(/&lt;td&gt;/g, '<td>').replace(/&lt;\/td&gt;/g, '</td>')
     .replace(/^#### (.+)$/gm, '<h4>$1</h4>')
     .replace(/^### (.+)$/gm, '<h3>$1</h3>')
     .replace(/^## (.+)$/gm, '<h2>$1</h2>')
     .replace(/^# (.+)$/gm, '<h2>$1</h2>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/^\|(.+)\|$/gm, function(match) {
-      var cells = match.split('|').filter(function(c) { return c.trim(); });
-      return '<tr>' + cells.map(function(c) { return '<td style="padding:6px 12px;border:1px solid var(--border)">' + c.trim() + '</td>'; }).join('') + '</tr>';
-    })
-    .replace(/(<tr>.*<\/tr>\n?)+/g, '<table style="border-collapse:collapse;width:100%;margin:12px 0;font-size:14px">$&</table>')
     .replace(/^\- (.+)$/gm, '<li>$1</li>')
     .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
     .replace(/\n\n/g, '</p><p>')
     .replace(/\n/g, '<br>');
+
+  // Clean up: remove <br> and <p> tags inside tables
+  result = result.replace(/<table class="rpt-table">[\s\S]*?<\/table>/g, function(tbl) {
+    return tbl.replace(/<br>/g, '').replace(/<\/p><p>/g, '');
+  });
+  return result;
 }
 
 // ═══════════════════════════════════════════
