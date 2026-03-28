@@ -1,122 +1,152 @@
-# AI Decision Framework
+# AI Decision Engine
 
-An AI-powered decision framework that helps you choose between any set of life options — grad school offers, job offers, cities to live in, investment choices, or any complex decision. A team of 7 specialized AI agents researches, analyzes, challenges, and synthesizes a data-driven recommendation.
+> **One decision. 8 AI agents. One definitive report.**
 
-## What It Does
+---
 
-You describe your decision and options. A team of AI agents:
+### How Traditional AI Makes Decisions:
 
-1. **Generates** a custom analytical framework tailored to YOUR situation (evaluation dimensions, scenarios, personality factors — all dynamically determined, nothing hardcoded)
-2. **Researches** each option (official data + community sentiment)
-3. **Runs** a quantitative model to rank your options by expected utility across multiple scenarios
-4. **Challenges** the results (a critic agent stress-tests every assumption; a forecaster scores future trends)
-5. **Delivers** a clear recommendation with tradeoffs, risks, and action items
+- Single-turn chat — guesses an answer from training data
+- No data verification — doesn't know if its information is outdated
+- Never questions itself — confidently wrong with a straight face
+- Gives you a "sounds right" suggestion, but you have no idea what it missed
 
-## Quick Start (Web UI)
+### How the 8-Agent Decision Engine Works:
+
+- **8 specialized AI agents** working in concert, each with a distinct role
+- Framework first, then research, then modeling, then challenge, then synthesis — every step has a dedicated specialist
+- A **Devil's Advocate** deliberately attacks your top choice to find hidden risks
+- A **Trend Forecaster** looks 5-10 years ahead, not just at today
+- Full transparency: you can see every agent's raw output at every step
+
+---
+
+## The Decision Pipeline
+
+```mermaid
+graph TD
+    A["User Input<br/>Describe decision + background + options"] --> B["FRAMEWORK<br/>AI generates analysis framework"]
+    B --> C{"User Review<br/>Adjust weights & scenarios"}
+    C --> D["ORACLE<br/>Official data research"]
+    C --> E["ECHO<br/>Community sentiment"]
+    D --> F["MODEL<br/>Quantitative analysis"]
+    E --> F
+    F --> G["DEVIL<br/>Devil's advocate challenge"]
+    F --> H["SAGE<br/>Trend forecasting"]
+    G --> I["NEXUS<br/>Final recommendation"]
+    H --> I
+    I --> J["MIRROR<br/>Process review"]
+    J --> K["Final Report"]
+
+    style A fill:#f8fafc,stroke:#e2e8f0
+    style B fill:#ede9fe,stroke:#7c3aed,color:#7c3aed
+    style C fill:#fef3c7,stroke:#d97706,color:#92400e
+    style D fill:#dbeafe,stroke:#2563eb,color:#2563eb
+    style E fill:#fce7f3,stroke:#db2777,color:#db2777
+    style F fill:#fef3c7,stroke:#d97706,color:#d97706
+    style G fill:#fef2f2,stroke:#dc2626,color:#dc2626
+    style H fill:#ecfdf5,stroke:#059669,color:#059669
+    style I fill:#e0e7ff,stroke:#4338ca,color:#4338ca
+    style J fill:#f1f5f9,stroke:#64748b,color:#64748b
+    style K fill:#ecfdf5,stroke:#059669,color:#059669
+```
+
+---
+
+## Six Steps, Every One Backed by Evidence
+
+### Step 1 — You Talk, AI Listens
+
+Tell the AI what you're deciding. It **auto-generates a personalized form** based on your decision type — choosing a grad school and choosing a job ask completely different questions.
+
+### Step 2 — AI Builds the Framework, You Approve It
+
+AI generates a complete analysis framework: evaluation dimensions, scenario assumptions, weight allocations. **Presented in a modal — you adjust the parameters yourself** before anything continues. This isn't a black box. You're in the driver's seat.
+
+### Step 3 — Dual-Track Research, Cross-Validated
+
+Two agents deploy simultaneously:
+- **ORACLE** checks official data: costs, policies, admission rates, employment stats
+- **ECHO** scans community sentiment: what real people say on forums and social media
+
+### Step 4 — Quantitative Modeling, Not Gut Feeling
+
+Based on research data, runs a **Monte Carlo simulation**:
+- Audit layer scoring (each dimension 0-100)
+- Multi-scenario analysis (boom / bust / policy shift — all tested)
+- Utility function ranking (not just upside — accounts for risk and tail loss)
+- Sensitivity analysis (which assumption, if changed, flips the conclusion?)
+
+### Step 5 — Challenge + Forecast
+
+Two more agents in parallel:
+- **DEVIL** advocate: attacks the #1 option, defends the last-place option, finds the most fragile assumption
+- **SAGE** forecaster: 5-10 year view on visa policy, industry trends, market cycles
+
+### Step 6 — The Verdict
+
+**NEXUS** integrates all prior agent outputs into a final recommendation. **MIRROR** reviews the entire process, flags blind spots and information gaps.
+
+Delivers a complete report: conclusion, ranking, rationale, action plan, deadlines.
+
+---
+
+## The Agent Team
+
+| Agent | Role | What It Does |
+|:---:|:---|:---|
+| **FRAMEWORK** | Framework Architect | Dynamically generates evaluation dimensions, scenarios, and weights based on your situation |
+| **ORACLE** | Official Researcher | Verifies costs, policies, curriculum, employment data — the hard facts |
+| **ECHO** | Sentiment Analyst | Collects real reviews from Reddit, forums, social media — what people actually say |
+| **MODEL** | Quantitative Analyst | Monte Carlo simulation + audit scoring + utility function ranking |
+| **DEVIL** | Devil's Advocate | Challenges assumptions, finds logical flaws, checks for survivorship bias |
+| **SAGE** | Trend Forecaster | Analyzes 5-10 year trends in policy, industry, and markets |
+| **NEXUS** | Decision Architect | Integrates all inputs into the final recommendation |
+| **MIRROR** | Process Reviewer | Audits analysis quality, flags blind spots and data gaps |
+
+---
+
+## Quick Start
 
 ```bash
-# 1. Make sure you have Python 3.8+
+# 1. Make sure you have Python 3.8+ (standard library only — no pip install)
 python --version
 
-# 2. Start the server
+# 2. Start the local server
 python server.py
 
 # 3. Open in browser
 # http://localhost:3456
 ```
 
-That's it. The web UI guides you through 4 steps:
+You need an API key from any supported provider: **OpenAI** · **DeepSeek** · **Gemini** · **Anthropic** · or any **OpenAI-compatible** endpoint.
 
-1. **Describe** your decision (free text)
-2. **Context** — the AI generates custom fields based on your decision type
-3. **Options** — add your options with key facts, pros/cons
-4. **Analyze** — an 8-step AI pipeline runs and delivers a full report
+---
 
-You need an API key from any supported provider: **OpenAI**, **DeepSeek**, **Gemini**, **Anthropic**, or any **OpenAI-compatible** endpoint.
+## Design Principles
 
-## Alternative: Claude Code Mode
+| Principle | Details |
+|:---|:---|
+| **Zero hardcoding** | Dimensions, scenarios, and weights are ALL dynamically generated based on your specific situation |
+| **Resume from failure** | Completed steps are cached — if the pipeline fails midway, it picks up where it left off |
+| **Full transparency** | Every agent's raw output is visible in the activity panel |
+| **Privacy first** | Your personal data stays in local `input/` (gitignored) — the repo contains only the framework |
+| **One-click start** | Pure Python standard library, zero dependencies to install |
 
-If you use [Claude Code](https://claude.ai/code), open the project and say "Help me decide". Claude reads `CLAUDE.md` and orchestrates the full 7-agent pipeline interactively in the terminal.
-
-## The Agent Team
-
-| Agent | Role | What It Does |
-|-------|------|-------------|
-| **ATLAS** | Leader | Orchestrates the entire pipeline, manages other agents |
-| **ORACLE** | Researcher | Verifies official data (costs, policies, requirements) |
-| **ECHO** | Sentiment | Collects real user opinions from Reddit, Zhihu, forums |
-| **SAGE** | Forecaster | Predicts trends: job market, policy changes, industry outlook |
-| **DEVIL** | Critic | Challenges assumptions, finds logical flaws, checks for bias |
-| **NEXUS** | Architect | Integrates everything into the final recommendation |
-| **MIRROR** | Reflector | Reviews the process quality and flags blind spots |
-
-## The Pipeline
-
-```
-Step 1: FRAMEWORK    AI generates evaluation dimensions, scenarios, weights
-        ↓            ← User review checkpoint: adjust weights & scenarios
-Step 2: RESEARCH     ORACLE (official data) + ECHO (community) — parallel
-        ↓
-Step 3: MODEL        Quantitative scoring: audit layer + scenario analysis + utility function
-        ↓
-Step 4: CHALLENGE    DEVIL (stress-test) + SAGE (trend forecast) — parallel
-        ↓
-Step 5: SYNTHESIS    NEXUS (final recommendation) → MIRROR (process review)
-```
-
-8 total AI calls. Completed steps are cached — if the pipeline fails midway, it resumes from where it stopped.
-
-## Key Design Principles
-
-- **Nothing is hardcoded.** Evaluation dimensions, scenarios, personality factors, and forward-looking modules are ALL generated dynamically based on your specific situation.
-- **Methodology over parameters.** The value is in the decision process (framework → research → model → challenge → synthesize), not in any preset configuration.
-- **Privacy by design.** Your personal data stays in `input/` which is gitignored. The repo contains only the framework.
-- **Full transparency.** Every agent's output is visible in the activity panel — you can see exactly what the AI did at each step.
+---
 
 ## Project Structure
 
 ```
-CLAUDE.md                  ← Master orchestrator (for Claude Code mode)
-README.md                  ← You are here
-index.html                 ← Web UI frontend
-server.py                  ← Local HTTP server + LLM API proxy
-prompts.js                 ← 8 agent prompt definitions
-agents/                    ← Agent role definitions
-  WORKFLOW.md              ← Information flow diagram
-  ATLAS_leader.md
-  ORACLE_researcher.md
-  ECHO_sentiment.md
-  SAGE_forecaster.md
-  DEVIL_critic.md
-  NEXUS_architect.md
-  MIRROR_reflector.md
-templates/                 ← Example input templates
-  offers_template.yaml
-  preferences_template.yaml
-  example_offers.yaml      ← Fictional example
-  example_preferences.yaml
-input/                     ← YOUR data (gitignored, created at runtime)
-data/                      ← Intermediate research (gitignored)
-output/                    ← Final reports (gitignored)
+index.html          ← Frontend UI (single file, ready to use)
+prompts.js          ← 8 agent prompt definitions
+server.py           ← Local proxy server (API relay)
+agents/             ← Agent role definition docs
+templates/          ← YAML templates and examples
+input/              ← Your data (gitignored, stays local)
+data/               ← Intermediate analysis (gitignored)
+output/             ← Final reports (gitignored)
 ```
-
-## What the Report Includes
-
-- **Recommendation**: `strong_recommend` / `same_tier` / `insufficient_data`
-- **Ranking table** with dimension scores and blended utility
-- **Scenario stress test**: How the ranking holds under different futures
-- **Key tradeoffs**: If top options are close, what's the deciding factor?
-- **Forward outlook**: Trend forecasts relevant to each option
-- **Challenges addressed**: What the critic found and how it was handled
-- **Process review**: Blind spots, data gaps, and overall confidence
-- **Action items**: Deadlines, things to verify, next steps
-
-## Requirements
-
-- Python 3.8+ (standard library only — no pip install needed)
-- A modern web browser
-- An API key from any supported LLM provider (OpenAI, DeepSeek, Gemini, Anthropic, or OpenAI-compatible)
-- Internet access (for API calls)
 
 ## License
 
